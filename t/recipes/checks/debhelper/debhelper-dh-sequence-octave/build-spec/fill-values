@@ -1,0 +1,5 @@
+Skeleton: upload-native
+Testname: debhelper-dh-sequence-octave
+Dh-Compat-Level: 9
+Extra-Build-Depends: dh-sequence-octave
+Description: Check dependency requirements for dh_fortran_mod

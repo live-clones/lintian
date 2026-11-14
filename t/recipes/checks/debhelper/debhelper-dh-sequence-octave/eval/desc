@@ -1,0 +1,4 @@
+Testname: debhelper-dh-sequence-octave
+Check: debhelper
+Test-Depends: dh-sequence-octave
+Test-Against: missing-build-dependency-for-dh_-command

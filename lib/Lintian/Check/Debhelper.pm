@@ -156,6 +156,12 @@ sub source {
     my $FILENAME_CONFIGS= $self->data->load('debhelper/filename-config-files');
     my $DEBHELPER_LEVELS = $self->data->debhelper_levels;
     my $DH_ADDONS = $self->data->debhelper_addons;
+    my %DH_ADDONS_BY_INSTALLABLE_NAMES;
+    for my $key ($DH_ADDONS->all_entries) {
+        for my $value ($DH_ADDONS->installed_by($key)) {
+            push @{ $DH_ADDONS_BY_INSTALLABLE_NAMES{ $value } }, $key;
+        }
+    }
     my $DH_COMMANDS_DEPENDS= $self->data->debhelper_commands;
 
     my @KNOWN_DH_COMMANDS;
@@ -770,9 +776,20 @@ sub source {
           && (any { $_ eq $prerequisite }
             qw(autotools-dev dh-strip-nondeterminism));
 
+        # Consider when dh-sequence-foo installs dh-foo, satisfying build
+        # dependency (see #1125320)
+        my $full_prerequisite = $prerequisite;
+        if ( exists $DH_ADDONS_BY_INSTALLABLE_NAMES{$prerequisite} ) {
+            my $addons = $DH_ADDONS_BY_INSTALLABLE_NAMES{$prerequisite};
+            for my $addon (@{ $addons }) {
+                $addon =~ s/_/-/g;
+                $full_prerequisite .= " | dh-sequence-$addon";
+            }
+        }
         $self->pointed_hint('missing-build-dependency-for-dh_-command',
             $drules->pointer,$command, "(does not satisfy $prerequisite)")
-          unless $build_prerequisites_norestriction->satisfies($prerequisite);
+          unless $build_prerequisites_norestriction->satisfies(
+            $full_prerequisite);
     }
 
     for my $prerequisite (keys %addon_by_prerequisite) {
