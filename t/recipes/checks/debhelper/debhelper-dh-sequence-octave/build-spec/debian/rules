@@ -5,4 +5,4 @@
 binary: binary-arch binary-indep
 binary-arch:
 binary-indep:
-	-dh_octave_substvar
+	-dh_octave_substvars
