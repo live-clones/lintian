@@ -52,8 +52,6 @@ const my $SLASH => q{/};
 const my $COLON => q{:};
 const my $HYPHEN => q{-};
 const my $ASTERISK => q{*};
-
-const my $MINIMUM_CREATIVE_COMMMONS_LENGTH => 20;
 const my $LAST_ITEM => -1;
 
 const my %NEW_FIELD_NAMES        => (
@@ -342,17 +340,6 @@ sub check_dep5_copyright {
 
             $found_standalone{$license_identifier} //= [];
             push(@{$found_standalone{$license_identifier}}, $section);
-        }
-
-        if ($license_identifier =~ /^cc-/
-            && length $license_text
-            && $license_text !~ m{usr/share/common-licenses/CC-}) {
-
-            my $num_lines = $license_text =~ tr/\n//;
-
-            $self->pointed_hint('incomplete-creative-commons-license',
-                $pointer, $license_identifier)
-              if $num_lines < $MINIMUM_CREATIVE_COMMMONS_LENGTH;
         }
     }
 
