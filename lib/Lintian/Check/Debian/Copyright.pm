@@ -47,6 +47,7 @@ const my $EMPTY => q{};
 const my $APPROXIMATE_GPL_LENGTH => 12_000;
 const my $APPROXIMATE_GFDL_LENGTH => 12_000;
 const my $APPROXIMATE_APACHE_2_LENGTH => 10_000;
+const my $APPROXIMATE_CC_LENGTH => 12_000;
 
 sub spelling_tag_emitter {
     my ($self, @orig_args) = @_;
@@ -316,6 +317,54 @@ sub binary {
         $self->hint('copyright-file-contains-full-apache-2-license');
     }
 
+    if (
+        length $contents > $APPROXIMATE_CC_LENGTH
+        && $contents =~ m{
+        \b \QAttribution\E
+        \s+ \Q3.0 Unported\E
+        \b
+    }msx
+        && $contents =~ m{ \b \QCreative Commons is not a party to\E \b }msx
+    ) {
+        $self->hint('copyright-file-contains-full-cc-by-3.0-license');
+    }
+
+    if (
+        length $contents > $APPROXIMATE_CC_LENGTH
+        && $contents =~ m{
+        \b \QAttribution\E
+        \s+ \Q4.0 International\E
+        \b
+    }msx
+        && $contents =~ m{ \b \QCreative Commons is not a party to\E \b }msx
+    ) {
+        $self->hint('copyright-file-contains-full-cc-by-4.0-license');
+    }
+
+    if (
+        length $contents > $APPROXIMATE_CC_LENGTH
+        && $contents =~ m{
+        \b \QAttribution-ShareAlike\E
+        \s+ \Q3.0 Unported\E
+        \b
+    }msx
+        && $contents =~ m{ \b \QCreative Commons is not a party to\E \b }msx
+    ) {
+        $self->hint('copyright-file-contains-full-cc-by-sa-3.0-license');
+    }
+
+    if (
+        length $contents > $APPROXIMATE_CC_LENGTH
+        && $contents =~ m{
+        \b \QAttribution-ShareAlike\E
+        \s+ \Q4.0 International\E
+        \b
+    }msx
+        && $contents =~ m{ \b \QCreative Commons is not a party to\E \b }msx
+    ) {
+        $self->hint('copyright-file-contains-full-cc-by-sa-4.0-license');
+    }
+
     # wtf?
     if (   ($contents =~ m{common-licenses(/\S+)})
         && ($contents !~ m{/usr/share/common-licenses/})) {
@@ -379,6 +428,38 @@ qr/GNU (?:Lesser|Library) General Public License|(?-i:\bLGPL\b)/i
             )
         ) {
             $self->hint('copyright-not-using-common-license-for-apache2');
+
+        }elsif (
+            check_names_texts(
+                $contents,qr/\bCC-BY-3\.0\b/,
+                qr/\b(?:Creative Commons\s+)?Attribution\s+3\.0 Unported\b/i
+            )
+        ) {
+            $self->hint('copyright-not-using-common-license-for-cc-by-3.0');
+        }elsif (
+            check_names_texts(
+                $contents,
+                qr/\bCC-BY-4\.0\b/,
+qr/\b(?:Creative Commons\s+)?Attribution\s+4\.0 International\b/i
+            )
+        ) {
+            $self->hint('copyright-not-using-common-license-for-cc-by-4.0');
+        }elsif (
+            check_names_texts(
+                $contents,
+                qr/\bCC-BY-SA-3\.0\b/,
+qr/\b(?:Creative Commons\s+)?Attribution-ShareAlike\s+3\.0 Unported\b/i
+            )
+        ) {
+            $self->hint('copyright-not-using-common-license-for-cc-by-sa-3.0');
+        }elsif (
+            check_names_texts(
+                $contents,
+                qr/\bCC-BY-SA-4\.0\b/,
+qr/\b(?:Creative Commons\s+)?Attribution-ShareAlike\s+4\.0 International\b/i
+            )
+        ) {
+            $self->hint('copyright-not-using-common-license-for-cc-by-sa-4.0');
         }
     }
 
