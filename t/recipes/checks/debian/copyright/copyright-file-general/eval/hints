@@ -15,6 +15,8 @@ copyright-misc-errors (binary): copyright-refers-to-deprecated-bsd-license-file
 copyright-misc-errors (binary): copyright-refers-to-compressed-license usr/share/common-licenses/Apache-2.0.gz
 copyright-misc-errors (binary): copyright-has-url-from-dh_make-boilerplate
 copyright-misc-errors (binary): copyright-contains-automatically-extracted-boilerplate
+copyright-full-ofl-1.1 (binary): copyright-not-using-common-license-for-ofl
+copyright-full-ofl-1.1 (binary): copyright-file-contains-full-ofl-license
 copyright-full-lgpl (binary): copyright-not-using-common-license-for-lgpl
 copyright-full-gpl-2 (binary): copyright-not-using-common-license-for-lgpl
 copyright-full-gpl-2 (binary): copyright-file-contains-full-gpl-license

@@ -308,3 +308,14 @@ Description: checks inclusion of CC-BY-SA-4.0 in full text
  things.  It should not be installed like a regular package.  It may
  be an empty package.
 
+Package: copyright-full-ofl-1.1
+Architecture: all
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: checks inclusion of OFL-1.1 in full text
+ Tests the tag for including all of the OFL-1.1.
+ .
+ This is a test package designed to exercise some feature or tag of
+ Lintian.  It is part of the Lintian test suite and may do very odd
+ things.  It should not be installed like a regular package.  It may
+ be an empty package.
+
