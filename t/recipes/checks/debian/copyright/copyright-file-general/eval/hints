@@ -36,5 +36,7 @@ copyright-full-cc-by-3.0 (binary): copyright-file-contains-full-cc-by-3.0-licens
 copyright-full-apache-2 (binary): copyright-without-copyright-notice
 copyright-full-apache-2 (binary): copyright-not-using-common-license-for-apache2
 copyright-full-apache-2 (binary): copyright-file-contains-full-apache-2-license
+copyright-full-agpl-3 (binary): copyright-not-using-common-license-for-agpl
+copyright-full-agpl-3 (binary): copyright-file-contains-full-agpl-license
 copyright-crln (binary): copyright-has-crs
 copyright-compressed (binary): copyright-file-compressed [usr/share/doc/copyright-compressed/copyright.gz]
