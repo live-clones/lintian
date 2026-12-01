@@ -301,7 +301,7 @@ sub binary {
     if (
         length $contents > $APPROXIMATE_GFDL_LENGTH
         && $contents =~ m{ \b \QGNU Free Documentation License\E
-                           \s* \QVersion 1.2\E }msx
+                           \s* \QVersion 1.\E [123] }msx
         && $contents =~ m{ \b \Q1. APPLICABILITY AND DEFINITIONS\E }msx
     ) {
 
