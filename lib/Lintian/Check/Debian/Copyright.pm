@@ -373,6 +373,18 @@ sub binary {
         $self->hint('copyright-file-contains-full-ofl-license');
     }
 
+    if (
+        length $contents > $APPROXIMATE_GPL_LENGTH
+        && (
+            $contents =~ m{ \b \QGNU AFFERO GENERAL PUBLIC LICENSE\E
+                                   \s* \QVersion 3\E }msx
+            && $contents =~ m{ \b \QTERMS AND CONDITIONS\E \s }msx
+        )
+    ){
+        $self->hint('copyright-file-contains-full-agpl-license');
+        $gpl = 1;
+    }
+
     # wtf?
     if (   ($contents =~ m{common-licenses(/\S+)})
         && ($contents !~ m{/usr/share/common-licenses/})) {
@@ -391,7 +403,6 @@ sub binary {
         || $contents =~ m/LaTeX Project Public License/
         || $contents
         =~ m/(?:^From:.*^To:|^To:.*^From:).*(?:GNU General Public License|GPL)/ms
-        || $contents =~ m/AFFERO GENERAL PUBLIC LICENSE/
         || $contents =~ m/GNU Free Documentation License[,\s]*Version 1\.1/
         || $contents =~ m/CeCILL FREE SOFTWARE LICENSE AGREEMENT/ #v2.0
         || $contents =~ m/FREE SOFTWARE LICENSING AGREEMENT CeCILL/ #v1.1
@@ -420,6 +431,15 @@ qr/GNU (?:Lesser|Library) General Public License|(?-i:\bLGPL\b)/i
             )
         ) {
             $self->hint('copyright-not-using-common-license-for-lgpl');
+        }elsif (
+            check_names_texts(
+                $contents,
+qr/\b(?:AGPL-3|gnu[-_]affero[-_]general[-_]public[-_]license)\b/i,
+qr/GNU Affero General Public License\s*,?\s*Version 3|(?-i:\bAGPL-3\b)/i
+            )
+        ) {
+            $self->hint('copyright-not-using-common-license-for-agpl');
+            $gpl = 1;
         }elsif (
             check_names_texts(
                 $contents,
@@ -552,9 +572,9 @@ qr/\b(?:Creative Commons\s+)?Attribution-ShareAlike\s+4\.0 International\b/i
     # see if the package is under the GPL alone and try to exclude
     # packages with a mix of GPL and LGPL or Artistic licensing or
     # with an exception or exemption.
-    if (($gpl || $contents =~ m{/usr/share/common-licenses/GPL})
+    if (($gpl || $contents =~ m{/usr/share/common-licenses/(?:A)?GPL})
         &&$contents
-        !~ m{exception|exemption|/usr/share/common-licenses/(?!GPL)\S}){
+        !~ m{exception|exemption|/usr/share/common-licenses/(?!(?:A)?GPL)\S}){
 
         my @depends
           = split(/\s*,\s*/,$self->processable->fields->value('Depends'));
