@@ -48,6 +48,7 @@ const my $APPROXIMATE_GPL_LENGTH => 12_000;
 const my $APPROXIMATE_GFDL_LENGTH => 12_000;
 const my $APPROXIMATE_APACHE_2_LENGTH => 10_000;
 const my $APPROXIMATE_CC_LENGTH => 12_000;
+const my $APPROXIMATE_OFL_LENGTH => 3_000;
 
 sub spelling_tag_emitter {
     my ($self, @orig_args) = @_;
@@ -365,6 +366,13 @@ sub binary {
         $self->hint('copyright-file-contains-full-cc-by-sa-4.0-license');
     }
 
+    if ( length $contents > $APPROXIMATE_OFL_LENGTH
+        && $contents
+        =~ m{ \b \QSIL OPEN FONT LICENSE\E \s* \QVersion 1.1\E \b}msx
+        && $contents =~ m{\b \QPERMISSION & CONDITIONS\E}msx) {
+        $self->hint('copyright-file-contains-full-ofl-license');
+    }
+
     # wtf?
     if (   ($contents =~ m{common-licenses(/\S+)})
         && ($contents !~ m{/usr/share/common-licenses/})) {
@@ -460,6 +468,13 @@ qr/\b(?:Creative Commons\s+)?Attribution-ShareAlike\s+4\.0 International\b/i
             )
         ) {
             $self->hint('copyright-not-using-common-license-for-cc-by-sa-4.0');
+        }elsif (
+            check_names_texts(
+                $contents, qr/\bOFL-1\.1\b/,
+                qr/SIL Open Font License\s+Version 1\.1/i
+            )
+        ){
+            $self->hint('copyright-not-using-common-license-for-ofl');
         }
     }
 
