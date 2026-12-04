@@ -63,8 +63,7 @@ perl6-m        => /usr/bin, rakudo
 php            => /usr/bin, php-cli
 plackup        => /usr/bin, libplack-perl
 procmail       => /usr/bin, procmail
-# Change this for pypy3 once #1151559 is fixed
-pypy3          => /usr/bin, pypy3
+pypy3          => /usr/bin, pypy3:any
 python3        => /usr/bin, python3:any | python3-minimal:any
 pforth         => /usr/bin, pforth
 racket         => /usr/bin, racket
