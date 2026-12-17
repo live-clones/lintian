@@ -36,6 +36,11 @@ sub source {
     return
       unless $self->processable->name =~ /-clojure$/;
 
+    # Skip if there is no root project.clj file
+    my $projectclj = $self->processable->patched->resolve_path('project.clj');
+    return
+      unless (defined $projectclj && $projectclj->is_open_ok);
+
     my $build_all = $self->processable->relation('Build-Depends-All');
 
     # For now, only target packages using lein, as dh-clojure doesn't yet

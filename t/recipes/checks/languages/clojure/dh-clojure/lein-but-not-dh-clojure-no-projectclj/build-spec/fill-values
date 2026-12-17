@@ -1,0 +1,5 @@
+Skeleton: upload-non-native
+Testname: lein-but-not-dh-clojure-no-projectclj
+Description: Checks for a Clojure package that has no project.clj file but is
+ using leiningen and not dh-clojure
+Extra-Build-Depends: leiningen
