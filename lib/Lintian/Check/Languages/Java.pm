@@ -65,6 +65,7 @@ sub installable {
 
     my $missing_jarwrapper = 0;
     my $has_public_jars = 0;
+    my $is_maven_plugin = 0;
     my $jmajlow = $HYPHEN;
 
     my $depends = $self->processable->relation('strong')->to_string;
@@ -247,11 +248,15 @@ sub installable {
               if @relative;
         }
 
+        if ($self->processable->name =~ /^lib.*maven.*plugin.*/) {
+            $is_maven_plugin = 1;
+        }
+
         # Trigger a warning when a maven plugin lib is installed in
         # /usr/share/java/
         $self->pointed_hint('maven-plugin-in-usr-share-java', $item->pointer)
           if    $has_public_jars
-          && $self->processable->name =~ /^lib.*maven.*plugin.*/
+          && $is_maven_plugin
           && $item->name !~ m{^usr/share/maven-repo/.*\.jar};
     }
 
@@ -300,7 +305,8 @@ sub installable {
           && (any { $_->name =~ m{^[^/]+\.jar$} } $java_dir->children);
 
         $self->hint('javalib-but-no-public-jars')
-          unless $has_jars;
+          unless $has_jars
+          || $is_maven_plugin;
     }
 
     return;

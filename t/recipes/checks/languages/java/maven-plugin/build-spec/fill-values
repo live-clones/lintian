@@ -1,0 +1,7 @@
+Testname: maven-plugin
+Skeleton: upload-non-native
+Description: Check maven-plugin packages do not emit javalib-but-no-public-jars
+ even though they are Java packages and do not publish public jars outside of
+ maven-repo
+Section: java
+Extra-Build-Depends: javahelper, default-jdk
