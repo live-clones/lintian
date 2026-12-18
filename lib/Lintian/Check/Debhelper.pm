@@ -749,6 +749,13 @@ sub source {
                     $self->check_dh_exec($item, $category, $debhelper_level);
                 }
             }
+
+            # Ensure that for <package>.<category> files, <package> exists in debian/control
+            my $package = $item->basename;
+            if ($package =~ s/\.[^.]+$//) {
+                $self->pointed_hint('package-file-but-no-package', $item->pointer)
+                    unless any { $_ eq $package } @installable_names;
+            }
         }
     }
 

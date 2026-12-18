@@ -1,0 +1,3 @@
+Skeleton: upload-native
+Testname: debhelper-config-files
+Description: Debhelper config file without a matching package
