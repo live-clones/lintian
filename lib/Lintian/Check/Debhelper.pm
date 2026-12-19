@@ -750,11 +750,13 @@ sub source {
                 }
             }
 
-            # Ensure that for <package>.<category> files, <package> exists in debian/control
+            # Ensure that for <package>.<category> files, <package> exists
+            # in debian/control
             my $package = $item->basename;
             if ($package =~ s/\.[^.]+$//) {
-                $self->pointed_hint('package-file-but-no-package', $item->pointer)
-                    unless any { $_ eq $package } @installable_names;
+                $self->pointed_hint('package-file-but-no-package',
+                    $item->pointer)
+                  unless any { $_ eq $package } @installable_names;
             }
         }
     }
