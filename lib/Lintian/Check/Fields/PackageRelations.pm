@@ -219,6 +219,13 @@ sub installable {
                     && !$VIRTUAL_PACKAGES->recognizes($d_pkg)
                     && !$replaces->satisfies($part_d_orig));
 
+                $self->hint('unguarded-replaces', $part_d_orig)
+                  if ( $field eq 'Replaces'
+                    && !$d_version->[0]
+                    && !
+                    any {$processable->relation($_)->satisfies($part_d_orig)}
+                    qw(Breaks Conflicts));
+
                 $self->hint('conflicts-with-version', $part_d_orig)
                   if ($field eq 'Conflicts' && $d_version->[0]);
 
