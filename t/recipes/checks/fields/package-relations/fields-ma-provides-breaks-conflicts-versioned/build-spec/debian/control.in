@@ -1,0 +1,19 @@
+Source: [% $source %]
+Priority: optional
+Section: [% $section %]
+Maintainer: [% $author %]
+Standards-Version: [% $standards_version %]
+Build-Depends: debhelper-compat (= [% $dh_compat_level %]),
+Homepage: http://lintian.debian.org/
+
+Package: [% $source %]
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends}
+Provides: [% $source %]-provides (= 2)
+Breaks: [% $source %]-provides (<< 3)
+Conflicts: [% $source %]-provides (>> 3)
+Description: [% $description %]
+ This is a test package designed to exercise some feature or tag of
+ Lintian.  It is part of the Lintian test suite and may do very odd
+ things.  It should not be installed like a regular package.

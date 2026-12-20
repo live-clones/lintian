@@ -1,0 +1,3 @@
+Skeleton: upload-non-native
+Testname: fields-ma-provides-breaks-conflicts-versioned
+Description: Test for M-A with provides package breaks and conflicts with a version

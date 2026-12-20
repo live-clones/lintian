@@ -1,0 +1,3 @@
+fields-ma-provides-breaks-conflicts-unversioned (binary): multiarch-same-resolvers-disagree Conflicts: fields-ma-provides-breaks-conflicts-unversioned-provides
+fields-ma-provides-breaks-conflicts-unversioned (binary): multiarch-same-resolvers-disagree Breaks: fields-ma-provides-breaks-conflicts-unversioned-provides
+fields-ma-provides-breaks-conflicts-unversioned (binary): breaks-without-version fields-ma-provides-breaks-conflicts-unversioned-provides
