@@ -127,6 +127,8 @@ sub installable {
     my $type = $self->processable->type;
     my $processable = $self->processable;
     my $group = $self->group;
+    my $pkg_march = $processable->fields->value('Multi-Arch');
+    my $pkg_provides = $processable->relation('Provides');
 
     my $KNOWN_ESSENTIAL = $self->data->load('fields/essential');
     my $KNOWN_TOOLCHAIN = $self->data->load('fields/toolchain');
@@ -225,6 +227,12 @@ sub installable {
                     && !
                     any {$processable->relation($_)->satisfies($part_d_orig)}
                     qw(Breaks Conflicts));
+
+                $self->hint('multiarch-same-resolvers-disagree',
+                    "$field: $part_d_orig")
+                  if (($field eq 'Breaks' || $field eq 'Conflicts')
+                    && $pkg_march eq 'same'
+                    && $pkg_provides->satisfies($part_d_orig));
 
                 $self->hint('conflicts-with-version', $part_d_orig)
                   if ($field eq 'Conflicts' && $d_version->[0]);
