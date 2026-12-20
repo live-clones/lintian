@@ -1,4 +1,4 @@
-Tag: package-file-but-no-package
+Tag: package-directive-with-unknown-package
 Severity: info
 Check: debhelper
 Explanation: Package-specific debhelper config file doesn't match a package

@@ -1,4 +1,4 @@
-debhelper-config-files (source): package-file-but-no-package [debian/libfoo.docs]
+debhelper-config-files (source): package-directive-with-unknown-package [debian/libfoo.docs]
 debhelper-config-files (source): debian-build-system dh [debian/rules]
 debhelper-config-files (source): debhelper-compat-virtual-relation 14 [debian/control]
 debhelper-config-files (source): debhelper-compat-level 14

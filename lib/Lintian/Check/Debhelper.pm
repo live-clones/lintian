@@ -754,7 +754,7 @@ sub source {
             # in debian/control
             my $package = $item->basename;
             if ($package =~ s/\.[^.]+$//) {
-                $self->pointed_hint('package-file-but-no-package',
+                $self->pointed_hint('package-directive-with-unknown-package',
                     $item->pointer)
                   unless any { $_ eq $package } @installable_names;
             }
