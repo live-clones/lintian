@@ -4477,14 +4477,12 @@
       },
       "fontawesome-webfont.ttf" : {
          "installed_by" : [
-            "fonts-font-awesome",
-            "fonts-font-awesome"
+            "fonts-font-awesome-legacy"
          ]
       },
       "fontawesome.otf" : {
          "installed_by" : [
-            "fonts-font-awesome",
-            "fonts-font-awesome"
+            "fonts-font-awesome-legacy"
          ]
       },
       "fonts-sambhota-tsugring.otf" : {
