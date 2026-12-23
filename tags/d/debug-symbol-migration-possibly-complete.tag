@@ -13,6 +13,6 @@ Explanation: The <code>debian/rules</code> file for this package has a call to
  be removed.
  .
  However, if the command was added later (and/or the package was not
- included in stretch) please wait until it has been included in a stable
- release before removing it.
+ included in current stable) please wait until it has been included
+ in a stable release before removing it.
 See-Also: dh_strip(1), https://wiki.debian.org/AutomaticDebugPackages
