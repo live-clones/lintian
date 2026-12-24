@@ -23,6 +23,11 @@
          ],
          "uses_autoscript" : 1
       },
+      "dh_appstream" : {
+         "installed_by" : [
+            "dh-appstream"
+         ]
+      },
       "dh_aspell-simple" : {
          "installed_by" : [
             "dictionaries-common-dev"
@@ -384,11 +389,13 @@
       },
       "dh_golang" : {
          "installed_by" : [
+            "dh-go",
             "dh-golang"
          ]
       },
       "dh_golang_autopkgtest" : {
          "installed_by" : [
+            "dh-go",
             "dh-golang"
          ]
       },
@@ -694,7 +701,8 @@
          "installed_by" : [
             "debhelper"
          ],
-         "uses_autoscript" : 1
+         "uses_autoscript" : 1,
+         "uses_misc_depends" : 1
       },
       "dh_installudev" : {
          "installed_by" : [
@@ -843,6 +851,11 @@
             "dh-nodejs"
          ]
       },
+      "dh_nodejs_fixperms" : {
+         "installed_by" : [
+            "dh-nodejs"
+         ]
+      },
       "dh_nodejs_substvars" : {
          "installed_by" : [
             "dh-nodejs"
@@ -873,6 +886,11 @@
             "dh-ocaml"
          ]
       },
+      "dh_ocamllibinstall" : {
+         "installed_by" : [
+            "dh-ocaml"
+         ]
+      },
       "dh_octave_changelogs" : {
          "installed_by" : [
             "dh-octave"
@@ -896,10 +914,14 @@
       "dh_octave_make" : {
          "installed_by" : [
             "dh-octave"
-         ],
-         "uses_misc_depends" : 1
+         ]
       },
       "dh_octave_substvar" : {
+         "installed_by" : [
+            "dh-octave"
+         ]
+      },
+      "dh_octave_substvars" : {
          "installed_by" : [
             "dh-octave"
          ]
@@ -961,6 +983,11 @@
             "pidgin-dev"
          ],
          "uses_misc_depends" : 1
+      },
+      "dh_plasmaversionbase" : {
+         "installed_by" : [
+            "pkg-kde-tools"
+         ]
       },
       "dh_ppp" : {
          "installed_by" : [
@@ -1078,6 +1105,11 @@
             "pkg-kde-tools"
          ]
       },
+      "dh_scala" : {
+         "installed_by" : [
+            "scala-debian-helper"
+         ]
+      },
       "dh_scour" : {
          "installed_by" : [
             "scour"
@@ -1181,12 +1213,6 @@
             "vagrant"
          ]
       },
-      "dh_varnishabi" : {
-         "installed_by" : [
-            "libvarnishapi-dev"
-         ],
-         "uses_misc_depends" : 1
-      },
       "dh_vdrplugin_depends" : {
          "installed_by" : [
             "vdr-dev"
@@ -1206,13 +1232,19 @@
       "dh_vim-addon" : {
          "installed_by" : [
             "dh-vim-addon"
-         ]
+         ],
+         "uses_misc_depends" : 1
+      },
+      "dh_vinylabi" : {
+         "installed_by" : [
+            "libvinylapi-dev"
+         ],
+         "uses_misc_depends" : 1
       },
       "dh_virtualenv" : {
          "installed_by" : [
             "dh-virtualenv"
-         ],
-         "uses_autoscript" : 1
+         ]
       },
       "dh_xine" : {
          "installed_by" : [
