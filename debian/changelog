@@ -1,8 +1,95 @@
-lintian (2.144.1) UNRELEASED; urgency=medium
+lintian (2.145.0) unstable; urgency=medium
 
-  * WIP (generated at release time: please do not add entries below.)
+  [ Nilesh Patra ]
+  * Summary of tag changes:
+    + Added:
+      - copyright-file-contains-full-agpl-license
+      - copyright-file-contains-full-cc-by-3.0-license
+      - copyright-file-contains-full-cc-by-4.0-license
+      - copyright-file-contains-full-cc-by-sa-3.0-license
+      - copyright-file-contains-full-cc-by-sa-4.0-license
+      - copyright-file-contains-full-ofl-license
+      - copyright-not-using-common-license-for-agpl
+      - copyright-not-using-common-license-for-cc-by-3.0
+      - copyright-not-using-common-license-for-cc-by-4.0
+      - copyright-not-using-common-license-for-cc-by-sa-3.0
+      - copyright-not-using-common-license-for-cc-by-sa-4.0
+      - copyright-not-using-common-license-for-ofl
+      - depends-on-obsolete-java-virtual-package
+      - multiarch-same-resolvers-disagree
+      - package-directive-with-unknown-package
+      - unguarded-replaces
+    + Removed:
+      - incomplete-creative-commons-license
+  * Rules.pm: Check for `-`, '@` and `+` also for flagging uscan usage in
+    d/rules (Closes: #1154294)
+    + tests(rules-unnecessary-get-orig-source-prefix): Add test to check against
+      uscan with valid makefile prefixes
+  * Files/Architecture.pm: Also accept `Unicode text` as arch
+    independent file identifier
+    + tests(unicode-files-arch-any): Check against package
+      having unicode files but marked arch: any
+  * Add multiple tags for new license in base-files (Closes: #1139561)
+    + tags/Copyright.pm: Add tags and conditions to emit
+      `copyright-not-using-common-license-for-*` and
+      `copyright-not-using-common-license-*` for CC-BY-3.0, CC-BY-4.0,
+      CC-BY-SA-3.0 and CC-BY-SA-4.0 added to base-files
+      - tests(copyright-file-general): Update test to emit tags for CC licenses
+    + Drop incomplete-creative-commons-license tag now that conditions as CC
+      licenses are in base-files
+    + Copyright.pm: Update gfdl license check to also include GFDL-1.1 and 1.2
+    + tags/Copyright.pm: Add tags and conditions to emit
+      `copyright-file-contains-full-ofl-license` and
+      `copyright-not-using-common-license-ofl` for OFL-1.1
+      - tests(copyright-file-general): Update test to emit tags for OFL-1.1
+    + tags/Copyright.pm: Add tags and conditions to emit
+      `copyright-file-contains-full-agpl-license` and
+      `copyright-not-using-common-license-agpl` for AGPL-3
+      - tests(copyright-file-general): Update test to emit tags for AGPL-3
+  * scripts/interpreters: Annotate pypy3 with `:any` now that it has
+    been marked `M-A: allowed` (See: #1151559)
+  * tests(fields-depends-general): Update tests to flag `unguarded-replaces`
+  * tests(fields-java): adjust check with new `unguarded-replaces` tag
+  * Add new tag `multiarch-same-resolvers-disagree` to flag `M-A: same` with
+    provides that satisfy breaks/conflicts on the same provides
+    (Closes: #1155459)
+    + tests(fields-ma-provides-breaks-conflicts-unversioned,versioned): Add
+      test to flag `multiarch-same-resolvers-disagree`
+  * tags(debug-symbol-migration-possibly-complete): Drop reference to stretch
+    (Closes: #1124930)
+  * add_ons.json: Refresh data, update for scala, rime, doc-privacy, vinyl,
+    virtualenv
+  * commands.json: Refresh data, add new debhelper commands
+  * mail-transport-agents: Add exim4-daemon-mod
 
- -- Nilesh Patra <nilesh@debian.org>  Sat, 14 Nov 2026 15:08:00 +0100
+  [ Emmanuel Bourg ]
+  * Add new tag `depends-on-obsolete-java-virtual-package` for the numbered
+    Java virtual packages
+
+  [ Maytham Alsudany ]
+  * Allow satisfying build dependency for dh_* command indirectly via
+    dh-sequence-* (Closes: #1125320)
+    + Use dh_octave_substvars in debhelper-dh-sequence-octave test,
+      dh_octave_substvar is deprecated
+
+  [ Louis-Philippe Véronneau ]
+  * Make sure clojure-package-but-not-dh-clojure also checks for a root
+    project.clj file
+  * Make sure maven-plugin packages do not emit javalib-but-no-public-jars
+    even though they are Java packages and do not publish public jars outside
+    of maven-repo.
+
+  [ Helmut Grohne ]
+  * New tag unguarded-replaces: Complain about unversioned Replaces that are
+    matched with neither Breaks nor Conflicts (Closes: #1036712)
+
+  [ Rob Weir ]
+  * Warn if a package-specific debhelper config file doesn't match a package
+
+  [ Julian Gilbey ]
+  * fonts.json: Update FontAwesome font references to fonts-font-awesome-legacy
+
+ -- Nilesh Patra <nilesh@debian.org>  Thu, 24 Dec 2026 12:30:18 +0100
 
 lintian (2.144.0) unstable; urgency=medium
 
