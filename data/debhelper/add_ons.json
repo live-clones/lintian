@@ -15,6 +15,12 @@
             "apache2-dev"
          ]
       },
+      "appstream" : {
+         "installed_by" : [
+            "dh-appstream",
+            "dh-sequence-appstream"
+         ]
+      },
       "aspell_simple" : {
          "installed_by" : [
             "dictionaries-common-dev"
@@ -130,6 +136,12 @@
             "dh-dlopenlibdeps"
          ]
       },
+      "doc_privacy" : {
+         "installed_by" : [
+            "dh-doc-privacy",
+            "dh-sequence-doc-privacy"
+         ]
+      },
       "doxygen" : {
          "installed_by" : [
             "doxygen"
@@ -182,8 +194,8 @@
       },
       "golang" : {
          "installed_by" : [
-            "dh-golang",
-            "dh-go"
+            "dh-go",
+            "dh-golang"
          ]
       },
       "grantlee" : {
@@ -423,6 +435,12 @@
             "dh-rebar"
          ]
       },
+      "rime" : {
+         "installed_by" : [
+            "dh-rime",
+            "dh-sequence-rime"
+         ]
+      },
       "root_sequence" : {
          "installed_by" : [
             "libdebhelper-perl"
@@ -441,6 +459,12 @@
       "rust" : {
          "installed_by" : [
             "dh-rust"
+         ]
+      },
+      "scala" : {
+         "installed_by" : [
+            "scala-debian-helper",
+            "dh-sequence-scala"
          ]
       },
       "scour" : {
@@ -500,11 +524,6 @@
             "uwsgi-dev"
          ]
       },
-      "varnishabi" : {
-         "installed_by" : [
-            "libvarnishapi-dev"
-         ]
-      },
       "vdrplugin" : {
          "installed_by" : [
             "vdr-dev"
@@ -518,6 +537,18 @@
       "vim_addon" : {
          "installed_by" : [
             "dh-vim-addon"
+         ]
+      },
+      "vinylabi" : {
+         "installed_by" : [
+            "libvinylapi-dev"
+         ]
+      },
+      "virtualenv" : {
+         "installed_by" : [
+            "dh-virtualenv",
+            "dh-sequence-python-virtualenv",
+            "dh-sequence-virtualenv"
          ]
       },
       "xine" : {
