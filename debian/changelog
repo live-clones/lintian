@@ -1,3 +1,9 @@
+lintian (2.145.1) UNRELEASED; urgency=medium
+
+  * WIP (generated at release time: please do not add entries below.)
+
+ -- Nilesh Patra <nilesh@debian.org>  Thu, 24 Dec 2026 13:14:49 +0100
+
 lintian (2.145.0) unstable; urgency=medium
 
   [ Nilesh Patra ]
