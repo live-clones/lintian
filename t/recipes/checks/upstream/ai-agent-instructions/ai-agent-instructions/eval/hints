@@ -1,3 +1,4 @@
-ai-agent-instructions (source): ai-agent-instructions-exist [.cursor/rules/copilot.mdc]
-ai-agent-instructions (source): ai-agent-instructions-exist [.cursorrules]
 ai-agent-instructions (source): ai-agent-instructions-exist [AGENTS.md]
+ai-agent-instructions (source): ai-agent-instructions-exist [.cursorrules]
+ai-agent-instructions (source): ai-agent-instructions-exist [.cursor/rules/copilot.mdc]
+ai-agent-instructions (source): ai-agent-instructions-exist [.claude/skills/review/SKILL.md]
