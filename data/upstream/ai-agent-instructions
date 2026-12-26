@@ -9,3 +9,4 @@
 ^\.windsurfrules$
 ^\.github/copilot-instructions\.md$
 ^\.cursor/rules/[^/]+\.mdc$
+^\.claude/skills/.+/SKILL\.md$
