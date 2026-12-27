@@ -1,5 +1,5 @@
 Tag: copyright-file-contains-full-ofl-license
-Severity: error
+Severity: warning
 Check: debian/copyright
 Explanation: The copyright file /usr/share/doc/*pkg*/copyright contains the
  complete text of the OFL-1.1 License. It should refer to the relevant

@@ -1,5 +1,5 @@
 Tag: copyright-file-contains-full-apache-2-license
-Severity: error
+Severity: warning
 Check: debian/copyright
 Explanation: The copyright file /usr/share/doc/*pkg*/copyright contains the
  complete text of the Apache 2.0 license. It should refer to the file

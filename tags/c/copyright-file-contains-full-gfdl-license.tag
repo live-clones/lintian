@@ -1,5 +1,5 @@
 Tag: copyright-file-contains-full-gfdl-license
-Severity: error
+Severity: warning
 Check: debian/copyright
 Explanation: The copyright file /usr/share/doc/*pkg*/copyright contains the
  complete text of the GFDL v1.1, v1.2 or v1.3. It should refer to the file

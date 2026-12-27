@@ -1,5 +1,5 @@
 Tag: copyright-file-contains-full-cc-by-sa-3.0-license
-Severity: error
+Severity: warning
 Check: debian/copyright
 Explanation: The copyright file /usr/share/doc/*pkg*/copyright contains the
  complete text of the CC-BY-SA-3.0 License. It should refer to the relevant

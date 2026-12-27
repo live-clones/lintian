@@ -1,5 +1,5 @@
 Tag: copyright-file-contains-full-gpl-license
-Severity: error
+Severity: warning
 Check: debian/copyright
 Explanation: The copyright file /usr/share/doc/*pkg*/copyright contains the
  complete text of the GPL v1, v2, or v3. It should refer to the file
