@@ -1,0 +1,4 @@
+Testname: watch-file-pgpmode-none-v5
+Skeleton: upload-non-native
+Version: 2.0-1
+Description: Watch file in format version 5 with Pgp-Mode: none

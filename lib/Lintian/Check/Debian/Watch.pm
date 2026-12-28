@@ -182,6 +182,7 @@ sub source {
       = $standard >= $CURRENT_WATCH_VERSION ? qr/\s*\r?\n\s*/ : qr/\s*,\s*/;
 
     my $withpgpverification = 0;
+    my $declines_pgpverification = 0;
     my %dversions;
 
     $position = 1;
@@ -295,6 +296,9 @@ sub source {
             $withpgpverification = 1
               if $option =~ /^pgpsigurlmangle\s*=\s*/
               || $option =~ /^pgpmode\s*=\s*(?!none\s*$)\S.*$/;
+
+            $declines_pgpverification = 1
+              if $option =~ /^pgpmode\s*=\s*none\s*$/;
         }
 
         $self->pointed_hint(
@@ -391,7 +395,7 @@ sub source {
 
     $self->pointed_hint('debian-watch-does-not-check-openpgp-signature',
         $item->pointer)
-      unless $withpgpverification;
+      unless $withpgpverification || $declines_pgpverification;
 
     my $SIGNING_KEY_FILENAMES
       = $self->data->load('common/signing-key-filenames');

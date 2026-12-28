@@ -1,0 +1,5 @@
+Version: 5
+
+Source: https://www.example.com/software/foo/
+Matching-Pattern: foo-(.+)\.tar\.gz
+Pgp-Mode: none
