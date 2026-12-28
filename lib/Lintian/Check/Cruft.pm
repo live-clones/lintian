@@ -182,8 +182,8 @@ has GFDL_FRAGMENTS => (
             $applytag //= $EMPTY;
 
             # trim both ends
-            $acceptonlyinfile =~ s/^\s+|\s+$//g;
-            $applytag =~ s/^\s+|\s+$//g;
+            $acceptonlyinfile = trim($acceptonlyinfile);
+            $applytag = trim($applytag);
 
             # accept all files if empty
             $acceptonlyinfile ||= $DOT . $ASTERISK;
@@ -317,7 +317,7 @@ sub full_text_check {
                     ){
 
                         my $extract = $1;
-                        $extract =~ s/^\s+|\s+$//g;
+                        $extract = trim($extract);
 
                         $self->pointed_hint(
                             'embedded-script-includes-copyright-statement',

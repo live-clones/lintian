@@ -24,6 +24,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 
 use Lintian::Spelling qw(check_spelling check_spelling_picky);
@@ -77,7 +78,7 @@ sub installable {
         $synopsis = $full_description;
 
         # trim both ends
-        $synopsis =~ s/^\s+|\s+$//g;
+        $synopsis = trim($synopsis);
 
         $extended = $EMPTY;
     }

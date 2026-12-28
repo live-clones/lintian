@@ -24,6 +24,7 @@ use warnings;
 use utf8;
 use autodie qw(open);
 
+use builtin qw(trim);
 use Carp qw(croak confess);
 use Const::Fast;
 use Date::Parse qw(str2time);
@@ -373,7 +374,7 @@ has hashbang => (
         $trimmed_bytes =~ s/^([^#]*)/$1/;
 
         # trim both ends
-        $trimmed_bytes =~ s/^\s+|\s+$//g;
+        $trimmed_bytes = trim($trimmed_bytes);
 
         return $trimmed_bytes;
     }

@@ -26,6 +26,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 use List::SomeUtils qw(any firstval);
@@ -961,7 +962,7 @@ sub check_compat_file {
     close $fd;
 
     # trim both ends
-    $debhelper_level =~ s/^\s+|\s+$//g;
+    $debhelper_level = trim($debhelper_level);
 
     if (!length $debhelper_level) {
 

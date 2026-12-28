@@ -27,6 +27,7 @@ use warnings;
 use utf8;
 use autodie;
 
+use builtin qw(trim);
 use Getopt::Long();
 use File::Basename qw(basename);
 use YAML::XS ();
@@ -373,7 +374,7 @@ sub _parse_srcs_pg {
     foreach my $f (split m/\n/, $paragraph->{"Checksums-${DEFAULT_CHECKSUM}"}){
 
         # trim both ends
-        $f =~ s/^\s+|\s+$//g;
+        $f = trim($f);
 
         next unless $f && $f =~ m/\.dsc$/;
         my ($checksum, undef, $basename) = split(m/\s++/, $f);
@@ -500,8 +501,9 @@ sub local_mirror_manifests {
             my $srcstring = <$srcfd>;
             close $srcfd;
 
-            my $srcsub
-              = sub { _parse_srcs_pg($state, $blacklist, \%extra_metadata, @_) };
+            my $srcsub= sub {
+                _parse_srcs_pg($state, $blacklist, \%extra_metadata, @_);
+            };
             visit_dpkg_paragraph_string($srcsub, $srcstring);
         }
     }

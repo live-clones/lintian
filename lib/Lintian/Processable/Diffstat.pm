@@ -22,6 +22,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use IPC::Run3;
 use Path::Tiny;
@@ -128,7 +129,7 @@ has diffstat => (
             my $file = $line;
 
             # trim both ends
-            $file =~ s/^\s+|\s+$//g;
+            $file = trim($file);
 
             die encode_utf8("syntax error in diffstat file: $line")
               unless length $file;

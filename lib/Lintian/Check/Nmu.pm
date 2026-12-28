@@ -25,6 +25,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any);
 use List::Util qw(first);
@@ -66,11 +67,13 @@ sub source {
     my $pointer = $chf->pointer($entry->position);
 
     my $uploader = canonicalize($entry->Maintainer // $EMPTY);
+    my $original_uploader = $uploader;
+    $uploader = trim($uploader);
 
     # trim both ends
     $self->pointed_hint('extra-whitespace-around-name-in-changelog-trailer',
         $pointer)
-      if $uploader =~ s/^\s+|\s+$//g;
+      if $original_uploader ne $uploader;
 
     my $changes = $entry->Changes;
     $changes =~ s/^(\s*\n)+//;

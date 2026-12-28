@@ -24,6 +24,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Path::Tiny;
 
 use Moo;
@@ -55,7 +56,7 @@ sub source {
           if $line =~ /^#/;
 
         # trim both ends
-        $line =~ s/^\s+|\s+$//g;
+        $line = trim($line);
 
         $self->pointed_hint('unused-entry-in-debian-source-include-binaries',
             $item->pointer($position), $line)

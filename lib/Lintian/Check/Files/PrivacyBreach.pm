@@ -25,6 +25,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use Unicode::UTF8 qw(encode_utf8);
 
@@ -62,7 +63,7 @@ has PRIVACY_BREAKER_WEBSITES => (
             $tag //= $EMPTY;
 
             # trim both ends
-            $tag =~ s/^\s+|\s+$//g;
+            $tag = trim($tag);
 
             $tag = $key
               unless length $tag;

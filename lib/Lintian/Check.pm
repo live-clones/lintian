@@ -24,6 +24,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use Unicode::UTF8 qw(encode_utf8);
 
@@ -200,7 +201,7 @@ sub stringify {
     my @meaningful = grep { length } @arguments;
 
     # trim both ends of each item
-    s{^ \s+ | \s+ $}{}gx for @meaningful;
+    $_ = trim($_) for @meaningful;
 
     # concatenate with spaces
     my $text = join($SPACE, @meaningful) // $EMPTY;

@@ -24,6 +24,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use JSON::MaybeXS;
 use List::SomeUtils qw(any none first_value);
@@ -73,7 +74,7 @@ sub source {
             my @patterns = path($files->unpacked_path)->lines;
 
             # trim leading and trailing whitespace
-            s/^\s+|\s+$//g for @patterns;
+            $_ = trim($_) for @patterns;
 
             my @notfound = grep { !$self->path_exists($_) } @patterns;
 

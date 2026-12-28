@@ -29,6 +29,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use File::Basename;
 use List::SomeUtils qw(uniq);
@@ -307,7 +308,7 @@ sub check_line {
     }
 
     # trim both ends of each element
-    s/^\s+|\s+$//g for @matches;
+    $_ = trim($_) for @matches;
 
     my @meaningful = grep { length } @matches;
 

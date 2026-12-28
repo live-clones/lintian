@@ -26,6 +26,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 
 use Moo;
@@ -60,8 +61,8 @@ sub source {
         $extended //= $EMPTY;
 
         # trim both ends
-        $synopsis =~ s/^\s+|\s+$//g;
-        $extended =~ s/^\s+|\s+$//g;
+        $synopsis = trim($synopsis);
+        $extended = trim($extended);
 
         if (length $synopsis) {
             $installables_by_synopsis{$synopsis} //= [];

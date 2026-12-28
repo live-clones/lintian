@@ -21,6 +21,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 
 use Lintian::Override;
@@ -75,7 +76,7 @@ sub parse_overrides {
         my $remaining = $line;
 
         # trim both ends
-        $remaining =~ s/^\s+|\s+$//g;
+        $remaining = trim($remaining);
 
         if ($remaining eq $EMPTY) {
             # Throw away comments, as they are not attached to a tag

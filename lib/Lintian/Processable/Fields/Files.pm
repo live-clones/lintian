@@ -24,6 +24,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Moo::Role;
 use namespace::clean;
 
@@ -105,7 +106,7 @@ has files => (
         my @files_lines = split(/\n/, $self->fields->value('Files'));
 
         # trim both ends of each line
-        s/^\s+|\s+$//g for @files_lines;
+        $_ = trim($_) for @files_lines;
 
         for my $line (grep { length } @files_lines) {
 
@@ -139,7 +140,7 @@ has files => (
               = split(/\n/, $self->fields->value("Checksums-$algorithm"));
 
             # trim both ends of each line
-            s/^\s+|\s+$//g for @lines;
+            $_ = trim($_) for @lines;
 
             for my $line (grep { length } @lines) {
 

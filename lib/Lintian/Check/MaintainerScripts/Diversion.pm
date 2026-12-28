@@ -27,6 +27,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any none);
 use Unicode::UTF8 qw(encode_utf8);
@@ -140,7 +141,7 @@ sub visit_control_files {
             $divert =~ s{^/}{};
 
             # trim both ends
-            $divert =~ s/^\s+|\s+$//g;
+            $divert = trim($divert);
 
             $divert = quotemeta($divert);
 

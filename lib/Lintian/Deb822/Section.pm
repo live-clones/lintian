@@ -22,6 +22,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 
@@ -103,12 +104,12 @@ sub trimmed_list {
     my $value = $self->value($name);
 
     # trim both ends
-    $value =~ s/^\s+|\s+$//g;
+    $value = trim($value);
 
     my @list = split($regex, $value);
 
     # trim both ends of each element
-    s/^\s+|\s+$//g for @list;
+    $_ = trim($_) for @list;
 
     return grep { length } @list;
 }
@@ -174,7 +175,7 @@ sub value {
     my $trimmed = $self->verbatim->{$exact} // $EMPTY;
 
     # trim both ends
-    $trimmed =~ s/^\s+|\s+$//g;
+    $trimmed = trim($trimmed);
 
     return $trimmed;
 }

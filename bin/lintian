@@ -29,6 +29,7 @@ use utf8;
 
 use Cwd qw(realpath);
 use File::Basename qw(dirname);
+use builtin qw(trim);
 
 # neither Path::This nor lib::relative are in Debian
 use constant THISFILE => realpath __FILE__;
@@ -413,7 +414,7 @@ if (length $selected{'tags-from-file'}) {
     for my $line (@lines) {
 
         # trim both ends
-        $line =~ s/^\s+|\s+$//g;
+        $line = trim($line);
 
         next
           unless length $line;
@@ -431,7 +432,7 @@ if (length $selected{'suppress-tags-from-file'}) {
     for my $line (@lines) {
 
         # trim both ends
-        $line =~ s/^\s+|\s+$//g;
+        $line = trim($line);
 
         next
           unless length $line;

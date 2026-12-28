@@ -25,6 +25,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 use List::SomeUtils qw(any none uniq);
@@ -212,7 +213,7 @@ sub check_control_paragraph {
     my $test_command = $section->unfolded_value('Test-Command');
 
     # trim both sides
-    $test_command =~ s/^\s+|\s+$//g;
+    $test_command = trim($test_command);
 
     $self->pointed_hint('backgrounded-test-command',
         $tests_control->pointer($section->position('Test-Command')),
@@ -371,7 +372,7 @@ sub check_control_paragraph {
         my $depends = $section->unfolded_value('Depends');
 
         # trim both sides
-        $depends =~ s/^\s+|\s+$//g;
+        $depends = trim($depends);
 
         my $relation = Lintian::Relation->new->load($depends);
 

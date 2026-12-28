@@ -23,6 +23,7 @@ use v5.20;
 use warnings;
 use utf8;
 
+use builtin qw(trim);
 use Carp qw(carp);
 use Const::Fast;
 use List::SomeUtils qw(first_value any);
@@ -106,7 +107,7 @@ sub load {
     while (my $line = <$fd>) {
 
         # trim both ends
-        $line =~ s/^\s+|\s+$//g;
+        $line = trim($line);
 
         next
           unless length $line;
