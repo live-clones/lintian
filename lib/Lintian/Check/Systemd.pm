@@ -212,7 +212,7 @@ sub check_init_script {
         $lsb_source_seen = 1
           if $position == 1
           && $line
-          =~ m{\A [#]! \s* (?:/usr/bin/env)? \s* (?:/usr)?/lib/init/init-d-script}xsm;
+          =~ m{\A [#]! \s* (?:/usr/bin/env|(?:/usr)?/bin/(?:ba)?sh)? \s* (?:/usr)?/lib/init/init-d-script}xsm;
 
         $is_rcs_script = 1
           if $line =~ m{#.*Default-Start:.*S};

@@ -359,7 +359,10 @@ sub check_init {
     my $in_file_test = 0;
     my $needs_fs = 0;
 
-    if ($item->interpreter eq '/lib/init/init-d-script') {
+    # init-d-script(5) uses "#!/bin/sh /lib/init/init-d-script"
+    if ($item->interpreter_with_options
+        =~ m{^ (?:(?:/usr)?/bin/(?:ba)?sh \s+)? /lib/init/init-d-script (?:\s|$) }x
+    ) {
         $saw_command{$_} = 1 for qw{start stop restart force-reload status};
     }
 

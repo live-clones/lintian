@@ -1,4 +1,6 @@
 init.d-general-sourcing-without-test (binary): missing-systemd-service-for-init.d-script init.d-general-sourcing-without-test [etc/init.d/init.d-general-sourcing-without-test]
+init.d-general-new-style-sh (binary): missing-systemd-service-for-init.d-script init.d-general-new-style-sh [etc/init.d/init.d-general-new-style-sh]
+init.d-general-new-style-bash (binary): missing-systemd-service-for-init.d-script init.d-general-new-style-bash [etc/init.d/init.d-general-new-style-bash]
 init.d-general-new-style (binary): missing-systemd-service-for-init.d-script init.d-general-new-style [etc/init.d/init.d-general-new-style]
 init.d-general-interpreter-in-usr-dir (binary): missing-systemd-service-for-init.d-script init.d-general-interpreter-in-usr-dir [etc/init.d/init.d-general-interpreter-in-usr-dir]
 init.d-general-interpreter-in-usr-dir (binary): init.d-script-does-not-source-init-functions [etc/init.d/init.d-general-interpreter-in-usr-dir]
