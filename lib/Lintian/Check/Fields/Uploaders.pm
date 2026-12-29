@@ -24,7 +24,7 @@
 
 package Lintian::Check::Fields::Uploaders;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

@@ -20,7 +20,7 @@
 
 package Lintian::Check::Debian::Patches::Dep3;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

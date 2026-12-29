@@ -21,12 +21,10 @@
 
 package Lintian::Check::Triggers;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use autodie qw(open);
-
-use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(all);
 use Unicode::UTF8 qw(encode_utf8);
@@ -89,7 +87,7 @@ sub visit_control_files {
     while (defined(my $line = shift @lines)) {
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         next
           if $line =~ m/^(?:\s*)(?:#.*)?$/;

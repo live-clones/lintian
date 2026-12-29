@@ -36,7 +36,7 @@ Helper routines to deal with C<EWI> hints and hint files
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

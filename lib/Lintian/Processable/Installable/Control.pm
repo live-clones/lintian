@@ -17,7 +17,7 @@
 
 package Lintian::Processable::Installable::Control;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

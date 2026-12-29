@@ -22,11 +22,9 @@
 
 package Lintian::Check::Debian::Copyright::Dep5;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 use List::SomeUtils qw(any all none uniq);
@@ -282,8 +280,8 @@ sub check_dep5_copyright {
         $anycase_identifier =~ s/[(),]/ /g;
 
         # trim both ends
-        $anycase_identifier = trim($anycase_identifier);
-        $license_text = trim($license_text);
+        $anycase_identifier = builtin::trim($anycase_identifier);
+        $license_text = builtin::trim($license_text);
 
         my $license_identifier = lc $anycase_identifier;
 

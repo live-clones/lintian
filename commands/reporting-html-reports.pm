@@ -24,7 +24,7 @@
 
 package reporting_html_reports;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use autodie;

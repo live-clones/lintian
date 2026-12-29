@@ -20,11 +20,9 @@
 
 package Lintian::Data::JoinedLines;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Carp qw(carp croak);
 use Const::Fast;
 use Debian::DistroInfo qw(get_all_series);
@@ -268,7 +266,7 @@ sub load {
     while (my $line = <$fd>) {
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         next
           unless length $line;

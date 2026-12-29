@@ -22,11 +22,9 @@
 
 package Lintian::Check::Debhelper;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 use List::SomeUtils qw(any firstval);
@@ -962,7 +960,7 @@ sub check_compat_file {
     close $fd;
 
     # trim both ends
-    $debhelper_level = trim($debhelper_level);
+    $debhelper_level = builtin::trim($debhelper_level);
 
     if (!length $debhelper_level) {
 

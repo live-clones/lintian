@@ -23,7 +23,7 @@
 
 package Lintian::Check::Languages::Perl::Perl4::Prerequisites;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

@@ -22,12 +22,10 @@
 
 package reporting_sync_state;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use autodie;
-
-use builtin qw(trim);
 use Getopt::Long();
 use File::Basename qw(basename);
 use YAML::XS ();
@@ -374,7 +372,7 @@ sub _parse_srcs_pg {
     foreach my $f (split m/\n/, $paragraph->{"Checksums-${DEFAULT_CHECKSUM}"}){
 
         # trim both ends
-        $f = trim($f);
+        $f = builtin::trim($f);
 
         next unless $f && $f =~ m/\.dsc$/;
         my ($checksum, undef, $basename) = split(m/\s++/, $f);

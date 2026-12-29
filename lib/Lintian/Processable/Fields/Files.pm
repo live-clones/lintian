@@ -20,11 +20,9 @@
 
 package Lintian::Processable::Fields::Files;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Moo::Role;
 use namespace::clean;
 
@@ -106,7 +104,7 @@ has files => (
         my @files_lines = split(/\n/, $self->fields->value('Files'));
 
         # trim both ends of each line
-        $_ = trim($_) for @files_lines;
+        $_ = builtin::trim($_) for @files_lines;
 
         for my $line (grep { length } @files_lines) {
 
@@ -140,7 +138,7 @@ has files => (
               = split(/\n/, $self->fields->value("Checksums-$algorithm"));
 
             # trim both ends of each line
-            $_ = trim($_) for @lines;
+            $_ = builtin::trim($_) for @lines;
 
             for my $line (grep { length } @lines) {
 

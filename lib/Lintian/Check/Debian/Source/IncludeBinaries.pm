@@ -20,11 +20,9 @@
 
 package Lintian::Check::Debian::Source::IncludeBinaries;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Path::Tiny;
 
 use Moo;
@@ -56,7 +54,7 @@ sub source {
           if $line =~ /^#/;
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         $self->pointed_hint('unused-entry-in-debian-source-include-binaries',
             $item->pointer($position), $line)

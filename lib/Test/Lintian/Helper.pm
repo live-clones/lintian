@@ -36,7 +36,7 @@ Helper functions for preparing and running Lintian tests.
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

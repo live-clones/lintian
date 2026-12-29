@@ -26,7 +26,7 @@
 
 package Lintian::Check::Fields::Maintainer;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use Email::Address::XS;

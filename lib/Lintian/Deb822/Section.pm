@@ -18,11 +18,9 @@
 
 package Lintian::Deb822::Section;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 
@@ -104,12 +102,12 @@ sub trimmed_list {
     my $value = $self->value($name);
 
     # trim both ends
-    $value = trim($value);
+    $value = builtin::trim($value);
 
     my @list = split($regex, $value);
 
     # trim both ends of each element
-    $_ = trim($_) for @list;
+    $_ = builtin::trim($_) for @list;
 
     return grep { length } @list;
 }
@@ -175,7 +173,7 @@ sub value {
     my $trimmed = $self->verbatim->{$exact} // $EMPTY;
 
     # trim both ends
-    $trimmed = trim($trimmed);
+    $trimmed = builtin::trim($trimmed);
 
     return $trimmed;
 }

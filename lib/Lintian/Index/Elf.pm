@@ -20,11 +20,9 @@
 
 package Lintian::Index::Elf;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use Cwd;
 use IPC::Run3;
@@ -375,8 +373,8 @@ sub elf_header {
         my ($field, $value) = split(/:/, $line, 2);
 
         # trim both ends
-        $field = trim($field);
-        $value = trim($value);
+        $field = builtin::trim($field);
+        $value = builtin::trim($value);
 
         next
           unless length $field && length $value;

@@ -21,11 +21,9 @@
 
 package Lintian::Check::Testsuite;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::Compare;
 use List::SomeUtils qw(any none uniq);
@@ -213,7 +211,7 @@ sub check_control_paragraph {
     my $test_command = $section->unfolded_value('Test-Command');
 
     # trim both sides
-    $test_command = trim($test_command);
+    $test_command = builtin::trim($test_command);
 
     $self->pointed_hint('backgrounded-test-command',
         $tests_control->pointer($section->position('Test-Command')),
@@ -372,7 +370,7 @@ sub check_control_paragraph {
         my $depends = $section->unfolded_value('Depends');
 
         # trim both sides
-        $depends = trim($depends);
+        $depends = builtin::trim($depends);
 
         my $relation = Lintian::Relation->new->load($depends);
 

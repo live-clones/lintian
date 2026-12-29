@@ -23,11 +23,9 @@
 
 package Lintian::Check::MaintainerScripts::Diversion;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any none);
 use Unicode::UTF8 qw(encode_utf8);
@@ -141,7 +139,7 @@ sub visit_control_files {
             $divert =~ s{^/}{};
 
             # trim both ends
-            $divert = trim($divert);
+            $divert = builtin::trim($divert);
 
             $divert = quotemeta($divert);
 

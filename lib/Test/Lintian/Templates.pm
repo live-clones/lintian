@@ -37,7 +37,7 @@ Routines for dealing with templates in Lintian test specifications.
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

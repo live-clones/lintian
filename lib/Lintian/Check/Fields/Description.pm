@@ -20,11 +20,9 @@
 
 package Lintian::Check::Fields::Description;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 
 use Lintian::Spelling qw(check_spelling check_spelling_picky);
@@ -78,7 +76,7 @@ sub installable {
         $synopsis = $full_description;
 
         # trim both ends
-        $synopsis = trim($synopsis);
+        $synopsis = builtin::trim($synopsis);
 
         $extended = $EMPTY;
     }

@@ -21,11 +21,9 @@
 
 package Lintian::Check::Files::PrivacyBreach;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use Unicode::UTF8 qw(encode_utf8);
 
@@ -63,7 +61,7 @@ has PRIVACY_BREAKER_WEBSITES => (
             $tag //= $EMPTY;
 
             # trim both ends
-            $tag = trim($tag);
+            $tag = builtin::trim($tag);
 
             $tag = $key
               unless length $tag;

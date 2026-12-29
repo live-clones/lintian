@@ -22,11 +22,9 @@
 
 package Lintian::Check::Debian::Control::Field::Description::Duplicate;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 
 use Moo;
@@ -61,8 +59,8 @@ sub source {
         $extended //= $EMPTY;
 
         # trim both ends
-        $synopsis = trim($synopsis);
-        $extended = trim($extended);
+        $synopsis = builtin::trim($synopsis);
+        $extended = builtin::trim($extended);
 
         if (length $synopsis) {
             $installables_by_synopsis{$synopsis} //= [];

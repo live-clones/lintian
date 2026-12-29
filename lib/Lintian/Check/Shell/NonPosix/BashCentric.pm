@@ -25,11 +25,9 @@
 # bashism sounded too much like fascism
 package Lintian::Check::Shell::NonPosix::BashCentric;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use File::Basename;
 use List::SomeUtils qw(uniq);
@@ -308,7 +306,7 @@ sub check_line {
     }
 
     # trim both ends of each element
-    $_ = trim($_) for @matches;
+    $_ = builtin::trim($_) for @matches;
 
     my @meaningful = grep { length } @matches;
 

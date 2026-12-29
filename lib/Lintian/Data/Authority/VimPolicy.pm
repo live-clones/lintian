@@ -22,11 +22,9 @@
 
 package Lintian::Data::Authority::VimPolicy;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Carp qw(croak);
 use Const::Fast;
 use File::Basename qw(basename);
@@ -369,7 +367,7 @@ sub refresh {
                   if $in_title;
 
                 # trim both ends
-                $page_title = trim($page_title);
+                $page_title = builtin::trim($page_title);
 
                 # underscore is a token for the whole page
                 write_line($memory_fd, $VOLUME_KEY, $page_title,
@@ -388,8 +386,8 @@ sub refresh {
                   if $in_dt_tag;
 
                 # trim both ends
-                $section_key = trim($section_key);
-                $section_title = trim($section_title);
+                $section_key = builtin::trim($section_key);
+                $section_title = builtin::trim($section_title);
 
                 my $full_destination = $stored_uri . $relative_destination;
 

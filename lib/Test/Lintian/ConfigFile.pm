@@ -33,7 +33,7 @@ Routines for dealing with colon-delimited configuration files.
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

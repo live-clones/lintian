@@ -28,11 +28,9 @@
 
 package Lintian::Check::Cruft;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any none);
 
@@ -182,8 +180,8 @@ has GFDL_FRAGMENTS => (
             $applytag //= $EMPTY;
 
             # trim both ends
-            $acceptonlyinfile = trim($acceptonlyinfile);
-            $applytag = trim($applytag);
+            $acceptonlyinfile = builtin::trim($acceptonlyinfile);
+            $applytag = builtin::trim($applytag);
 
             # accept all files if empty
             $acceptonlyinfile ||= $DOT . $ASTERISK;
@@ -317,7 +315,7 @@ sub full_text_check {
                     ){
 
                         my $extract = $1;
-                        $extract = trim($extract);
+                        $extract = builtin::trim($extract);
 
                         $self->pointed_hint(
                             'embedded-script-includes-copyright-statement',
@@ -752,7 +750,7 @@ sub clean_text {
     $text =~ s{\s++}{ }gsm;
 
     # trim both ends
-    $text = trim($text);
+    $text = builtin::trim($text);
 
     return $text;
 }
@@ -771,7 +769,7 @@ sub _strip_punct() {
     $text =~ s{\s++}{ }gsm;
 
     # trim both ends
-    $text = trim($text);
+    $text = builtin::trim($text);
 
     return $text;
 }

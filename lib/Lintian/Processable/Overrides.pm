@@ -17,11 +17,9 @@
 
 package Lintian::Processable::Overrides;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 
 use Lintian::Override;
@@ -76,7 +74,7 @@ sub parse_overrides {
         my $remaining = $line;
 
         # trim both ends
-        $remaining = trim($remaining);
+        $remaining = builtin::trim($remaining);
 
         if ($remaining eq $EMPTY) {
             # Throw away comments, as they are not attached to a tag

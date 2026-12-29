@@ -19,11 +19,9 @@
 
 package Lintian::Data::Provides::MailTransportAgent;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Carp qw(carp);
 use Const::Fast;
 use List::SomeUtils qw(first_value any);
@@ -107,7 +105,7 @@ sub load {
     while (my $line = <$fd>) {
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         next
           unless length $line;

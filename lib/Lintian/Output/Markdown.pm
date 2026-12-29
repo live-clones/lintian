@@ -19,7 +19,7 @@
 
 package Lintian::Output::Markdown;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

@@ -22,7 +22,7 @@
 
 package Lintian::Check::Libraries::Shared::Trigger::Ldconfig;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

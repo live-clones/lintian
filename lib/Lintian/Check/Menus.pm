@@ -24,11 +24,9 @@
 
 package Lintian::Check::Menus;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use Path::Tiny;
 use Unicode::UTF8 qw(encode_utf8);
@@ -453,7 +451,7 @@ sub check_doc_base_field {
         my $format = join($SPACE, @{$vals});
 
         # trim both ends
-        $format = trim($format);
+        $format = builtin::trim($format);
 
         $format = lc $format;
         $self->pointed_hint('doc-base-file-unknown-format',

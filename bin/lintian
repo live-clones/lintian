@@ -23,14 +23,12 @@
 # Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,
 # MA 02110-1301, USA.
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 
 use Cwd qw(realpath);
 use File::Basename qw(dirname);
-use builtin qw(trim);
-
 # neither Path::This nor lib::relative are in Debian
 use constant THISFILE => realpath __FILE__;
 use constant THISDIR => dirname realpath __FILE__;
@@ -414,7 +412,7 @@ if (length $selected{'tags-from-file'}) {
     for my $line (@lines) {
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         next
           unless length $line;
@@ -432,7 +430,7 @@ if (length $selected{'suppress-tags-from-file'}) {
     for my $line (@lines) {
 
         # trim both ends
-        $line = trim($line);
+        $line = builtin::trim($line);
 
         next
           unless length $line;

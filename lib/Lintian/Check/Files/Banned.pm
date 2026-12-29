@@ -27,7 +27,7 @@
 
 package Lintian::Check::Files::Banned;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

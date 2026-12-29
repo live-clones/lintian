@@ -21,11 +21,9 @@
 
 package Lintian::Check::Nmu;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any);
 use List::Util qw(first);
@@ -68,7 +66,7 @@ sub source {
 
     my $uploader = canonicalize($entry->Maintainer // $EMPTY);
     my $original_uploader = $uploader;
-    $uploader = trim($uploader);
+    $uploader = builtin::trim($uploader);
 
     # trim both ends
     $self->pointed_hint('extra-whitespace-around-name-in-changelog-trailer',

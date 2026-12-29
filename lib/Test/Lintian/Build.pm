@@ -33,7 +33,7 @@ tests are run. To do so, they use the specifications in the test set.
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

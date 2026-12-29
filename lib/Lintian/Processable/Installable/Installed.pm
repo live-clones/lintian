@@ -20,7 +20,7 @@
 
 package Lintian::Processable::Installable::Installed;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

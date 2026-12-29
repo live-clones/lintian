@@ -23,11 +23,9 @@
 
 package Lintian::Check::Debian::Patches::Quilt;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use List::SomeUtils qw(any);
 use Unicode::UTF8 qw(decode_utf8 encode_utf8);
@@ -111,7 +109,7 @@ sub source {
             }
 
             # trim both ends
-            $line = trim($line);
+            $line = builtin::trim($line);
 
             next
               unless length $line;

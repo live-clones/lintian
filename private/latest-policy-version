@@ -24,7 +24,7 @@
 
 # PLEASE DO NOT USE THIS SCRIPT. YOU ARE USING AN UNSUPPORTED FEATURE.
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

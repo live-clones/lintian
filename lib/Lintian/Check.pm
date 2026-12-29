@@ -20,11 +20,9 @@
 
 package Lintian::Check;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use Unicode::UTF8 qw(encode_utf8);
 
@@ -201,7 +199,7 @@ sub stringify {
     my @meaningful = grep { length } @arguments;
 
     # trim both ends of each item
-    $_ = trim($_) for @meaningful;
+    $_ = builtin::trim($_) for @meaningful;
 
     # concatenate with spaces
     my $text = join($SPACE, @meaningful) // $EMPTY;

@@ -21,12 +21,9 @@
 
 package Lintian::Spelling;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
-
 use Exporter qw(import);
 
 our @EXPORT_OK = qw(
@@ -147,7 +144,7 @@ sub check_spelling {
     $text =~ s/\s++/ /g;
 
     # trim both ends
-    $text = trim($text);
+    $text = builtin::trim($text);
 
     for my $word (split($SPACE, $text)) {
 
@@ -286,7 +283,7 @@ sub check_spelling_picky {
     $text =~ s/\s++/ /g;
 
     # trim both ends
-    $text = trim($text);
+    $text = builtin::trim($text);
 
     for my $word (split(/\s+/, $text)) {
         $word =~ s/^\(|[).,?!:;]+$//g;

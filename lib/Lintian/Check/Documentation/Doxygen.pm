@@ -25,7 +25,7 @@
 
 package Lintian::Check::Documentation::Doxygen;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

@@ -21,7 +21,7 @@
 
 package Lintian::Check::Languages::Ocaml::ByteCode::Misplaced::Package;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

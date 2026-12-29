@@ -25,11 +25,9 @@
 
 package Lintian::Check::Systemd;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use Data::Validate::URI qw(is_uri);
 use List::Compare;
@@ -325,7 +323,7 @@ sub check_systemd_service_file {
         for my $kill_mode (@kill_modes) {
 
             # trim both ends
-            $kill_mode = trim($kill_mode);
+            $kill_mode = builtin::trim($kill_mode);
 
             $self->pointed_hint('kill-mode-none',$item->pointer, $_)
               if $kill_mode eq 'none';

@@ -20,11 +20,9 @@
 
 package Lintian::Check::Languages::Javascript::Nodejs;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use JSON::MaybeXS;
 use List::SomeUtils qw(any none first_value);
@@ -74,7 +72,7 @@ sub source {
             my @patterns = path($files->unpacked_path)->lines;
 
             # trim leading and trailing whitespace
-            $_ = trim($_) for @patterns;
+            $_ = builtin::trim($_) for @patterns;
 
             my @notfound = grep { !$self->path_exists($_) } @patterns;
 

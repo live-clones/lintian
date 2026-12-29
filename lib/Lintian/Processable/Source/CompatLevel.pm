@@ -15,7 +15,7 @@
 
 package Lintian::Processable::Source::CompatLevel;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

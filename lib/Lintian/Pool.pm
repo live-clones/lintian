@@ -20,7 +20,7 @@
 ## Represents a pool of processables (Lintian::Processable)
 package Lintian::Pool;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

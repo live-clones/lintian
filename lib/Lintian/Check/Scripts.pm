@@ -23,11 +23,9 @@
 
 package Lintian::Check::Scripts;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use File::Basename;
 use List::SomeUtils qw(any none);
@@ -202,10 +200,10 @@ has BAD_MAINTAINER_COMMANDS => (
               );
 
             # trim both ends
-            $in_cat = trim($in_cat);
-            $in_auto = trim($in_auto);
-            $package_include_pattern = trim($package_include_pattern);
-            $script_include_pattern = trim($script_include_pattern);
+            $in_cat = builtin::trim($in_cat);
+            $in_auto = builtin::trim($in_auto);
+            $package_include_pattern = builtin::trim($package_include_pattern);
+            $script_include_pattern = builtin::trim($script_include_pattern);
 
             $package_include_pattern ||= '\a\Z';
 
@@ -1040,7 +1038,7 @@ sub generic_check_bad_command {
             my $bad_command = $1 // $EMPTY;
 
             # trim both ends
-            $bad_command = trim($bad_command);
+            $bad_command = builtin::trim($bad_command);
 
             my $pointer = $script->pointer($position);
 

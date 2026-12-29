@@ -18,11 +18,9 @@
 
 package Lintian::Processable::Diffstat;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
-
-use builtin qw(trim);
 use Const::Fast;
 use IPC::Run3;
 use Path::Tiny;
@@ -129,7 +127,7 @@ has diffstat => (
             my $file = $line;
 
             # trim both ends
-            $file = trim($file);
+            $file = builtin::trim($file);
 
             die encode_utf8("syntax error in diffstat file: $line")
               unless length $file;

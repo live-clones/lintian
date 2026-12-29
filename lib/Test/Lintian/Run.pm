@@ -37,7 +37,7 @@ Generic test runner for all Lintian test suites
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

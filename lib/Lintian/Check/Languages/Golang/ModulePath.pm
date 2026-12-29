@@ -22,7 +22,7 @@
 
 package Lintian::Check::Languages::Golang::ModulePath;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use Unicode::UTF8 qw(encode_utf8);

@@ -23,7 +23,7 @@
 
 package Lintian::Check::BuildSystems::Debhelper::MaintainerScript::Token;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

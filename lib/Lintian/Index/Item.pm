@@ -19,12 +19,10 @@
 
 package Lintian::Index::Item;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 use autodie qw(open);
-
-use builtin qw(trim);
 use Carp qw(croak confess);
 use Const::Fast;
 use Date::Parse qw(str2time);
@@ -374,7 +372,7 @@ has hashbang => (
         $trimmed_bytes =~ s/^([^#]*)/$1/;
 
         # trim both ends
-        $trimmed_bytes = trim($trimmed_bytes);
+        $trimmed_bytes = builtin::trim($trimmed_bytes);
 
         return $trimmed_bytes;
     }

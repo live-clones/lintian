@@ -19,7 +19,7 @@
 # A simple resource manager for html_reports
 package Lintian::Reporting::ResourceManager;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

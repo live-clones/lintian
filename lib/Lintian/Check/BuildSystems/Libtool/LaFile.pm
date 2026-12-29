@@ -22,7 +22,7 @@
 
 package Lintian::Check::BuildSystems::Libtool::LaFile;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

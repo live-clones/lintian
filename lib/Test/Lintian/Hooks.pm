@@ -33,7 +33,7 @@ Various hook routines for the test runners.
 
 =cut
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 

@@ -23,7 +23,7 @@
 
 package Lintian::Check::Desktop::X11::Font::Update;
 
-use v5.20;
+use v5.40;
 use warnings;
 use utf8;
 
