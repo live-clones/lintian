@@ -36,7 +36,6 @@ use lib THISDIR . '/../lib';
 
 use Const::Fast;
 use MCE::Loop;
-use List::SomeUtils qw(true);
 use Syntax::Keyword::Try;
 use Unicode::UTF8 qw(encode_utf8);
 
@@ -113,7 +112,7 @@ my @results = mce_loop {
 }
 @selected;
 
-my $errors = true { $_ == $REFRESH_FAILED } @results;
+my $errors = scalar grep { $_ == $REFRESH_FAILED } @results;
 
 if ($errors) {
     say $EMPTY;

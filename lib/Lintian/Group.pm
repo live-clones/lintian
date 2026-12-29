@@ -30,7 +30,7 @@ use Devel::Size qw(total_size);
 use Email::Address::XS;
 use File::Spec;
 use List::Compare;
-use List::SomeUtils qw(any none uniq firstval true);
+use List::SomeUtils qw(any none uniq firstval);
 use List::UtilsBy qw(sort_by);
 use POSIX qw(ENOENT);
 use Syntax::Keyword::Try;
@@ -224,7 +224,7 @@ sub process {
                 my @architectures = @{$override->architectures};
 
                 # count negations
-                my $negations = true { /^!/ } @architectures;
+                my $negations = scalar grep { /^!/ } @architectures;
 
                 # strip negations if present
                 s/^!// for @architectures;

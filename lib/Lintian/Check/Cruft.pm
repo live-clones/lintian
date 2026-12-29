@@ -756,8 +756,7 @@ sub clean_text {
 }
 
 # do not use space around punctuation
-sub _strip_punct() {
-    my ($text) = @_;
+sub _strip_punct($text) {
     # replace final punctuation
     $text =~ s{(?:
         \s*[,\.;]\s*\Z               |  # final punctuation

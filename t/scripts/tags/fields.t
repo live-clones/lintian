@@ -31,7 +31,6 @@ use utf8;
 use Const::Fast;
 use File::Find::Rule;
 use IPC::Run3;
-use List::SomeUtils qw(true);
 use Path::Tiny;
 use Test::More;
 
@@ -87,7 +86,7 @@ for my $tag_path (@tag_paths) {
               if defined $field;
         }
 
-        $duplicates += true { $count{$_} > 1 } keys %count;
+        $duplicates += scalar grep { $count{$_} > 1 } keys %count;
     }
 
     is($duplicates, 0, "No duplicate fields in $tag_path");

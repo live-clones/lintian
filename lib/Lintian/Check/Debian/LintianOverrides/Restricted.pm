@@ -24,8 +24,6 @@ use v5.40;
 use warnings;
 use utf8;
 
-use List::SomeUtils qw(true);
-
 use Moo;
 use namespace::clean;
 
@@ -58,7 +56,7 @@ sub always {
           if @invalid;
 
         # count negations
-        my $negations = true { /^!/ } @architectures;
+        my $negations = scalar grep { /^!/ } @architectures;
 
         # confirm it is either all or none
         if ($negations > 0 && $negations != @architectures) {
