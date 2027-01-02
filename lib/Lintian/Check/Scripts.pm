@@ -287,6 +287,10 @@ sub visit_installed_files {
       if ($item->name =~ m{^usr/share/doc/} || $item->name =~ m{^usr/src/})
       && $item->name !~ m{^usr/share/doc/[^/]+/examples/};
 
+    # no checks are necessary for ipxe which does not use conventional
+    # interpreter environment
+    return if $item->interpreter eq 'ipxe';
+
     my $basename = basename($item->interpreter);
 
     # Ignore Python scripts that are shipped under dist-packages; these
