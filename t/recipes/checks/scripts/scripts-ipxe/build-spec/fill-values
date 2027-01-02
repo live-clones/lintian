@@ -1,0 +1,3 @@
+Skeleton: upload-non-native
+Testname: scripts-ipxe
+Description: Test correct handling of ipxe scripts

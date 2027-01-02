@@ -1,0 +1,6 @@
+Testname: scripts-ipxe
+Test-Against:
+ interpreter-not-absolute
+ unusual-interpreter
+See-Also: Debian Bug#1160036, Debian Bug#1160037
+Check: scripts
